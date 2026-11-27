@@ -1,0 +1,5 @@
+node_modules
+dist
+.output
+.env
+src/routeTree.gen.ts
