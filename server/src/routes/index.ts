@@ -20,7 +20,7 @@ router.post("/auth/register", authLimiter, validate(registerSchema), auth.regist
 router.post("/auth/login", authLimiter, validate(loginSchema), auth.login);
 router.post("/auth/google", authLimiter, validate(googleSchema), auth.google);
 router.post("/auth/logout", auth.logout);
-router.get("/auth/me", auth.me);
+router.get("/auth/me", requireAuth, auth.me);
 
 // everything below needs a session
 router.use(requireAuth);
